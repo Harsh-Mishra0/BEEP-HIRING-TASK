@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fresher Job Feed</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <span class="eyebrow">0–1 Years Experience</span>
+        <h1 class="site-title">Fresher Job Feed</h1>
+        <p class="site-subtitle">
+          Cleaned, deduplicated entry-level roles sorted newest first.
+        </p>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="controls-panel" aria-label="Filter jobs">
+        <div class="control-group control-group--search">
+          <label class="control-label" for="search-input">
+            Search role or company
+          </label>
+          <div class="search-wrap">
+            <input
+              id="search-input"
+              class="input"
+              type="search"
+              placeholder="e.g. Frontend, Analyst, Quanta AI"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              id="clear-search-btn"
+              class="clear-input-btn"
+              type="button"
+              aria-label="Clear search"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group control-group--city">
+          <label class="control-label" for="city-filter">City</label>
+          <select id="city-filter" class="select">
+            <option value="">All cities</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <p
+          id="results-count"
+          class="results-count"
+          role="status"
+          aria-live="polite"
+        >
+          Loading fresher jobs...
+        </p>
+        <button id="reset-filters-btn" class="btn" type="button" hidden>
+          Reset filters
+        </button>
+      </div>
+
+      <section
+        id="loading-state"
+        class="status-panel"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 class="status-title">Loading fresher jobs</h2>
+        <p class="status-message">Fetching latest listings from ./jobs.json...</p>
+      </section>
+
+      <section
+        id="error-state"
+        class="status-panel status-panel--error"
+        role="alert"
+        hidden
+      >
+        <h2 class="status-title">Could not load job feed</h2>
+        <p id="error-message" class="status-message"></p>
+        <div id="file-protocol-hint" class="status-hint" hidden>
+          <strong>Tip:</strong> Opening <code>index.html</code> over
+          <code>file://</code> blocks <code>fetch("./jobs.json")</code>. Serve
+          the <code>docs/</code> folder over HTTP instead:
+          <br />
+          <code>python -m http.server --directory docs 8000</code>
+        </div>
+        <div class="status-actions">
+          <button id="retry-btn" class="btn btn-primary" type="button">
+            Try again
+          </button>
+        </div>
+      </section>
+
+      <section id="empty-state" class="status-panel" hidden>
+        <h2 class="status-title">No matching fresher jobs</h2>
+        <p class="status-message">
+          Try a different role keyword, company name, or city.
+        </p>
+        <div class="status-actions">
+          <button id="empty-reset-btn" class="btn btn-primary" type="button">
+            Show all fresher jobs
+          </button>
+        </div>
+      </section>
+
+      <ul id="jobs-list" class="jobs-grid" aria-label="Fresher job listings" hidden></ul>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
